@@ -13,5 +13,7 @@ dist/
 build/
 *.log
 *.sqlite3
+.env
+._*
 data/
 tmp/
