@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from backend.core.config import Settings
 from backend.core.logging import configure_logging
 from backend.routes.api import router as api_router
+from backend.routes.pages import router as page_router
 from backend.services.runtime import SupervisorRuntime
 
 
@@ -30,15 +33,14 @@ def create_app(settings: Settings | None = None, *, start_background_tasks: bool
         version="0.1.0",
         lifespan=lifespan,
     )
+    project_root = Path(__file__).resolve().parents[1]
+    app.mount("/static", StaticFiles(directory=str(project_root / "static")), name="static")
     app.include_router(api_router)
+    app.include_router(page_router)
 
     @app.get("/healthz")
     async def healthz() -> dict[str, str]:
         return {"status": "ok"}
-
-    @app.get("/")
-    async def root() -> dict[str, str]:
-        return {"message": "Embedded Linux Device Supervisor"}
 
     return app
 

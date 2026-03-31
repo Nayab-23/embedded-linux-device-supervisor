@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} · Embedded Linux Device Supervisor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-page="{% block page_id %}dashboard{% endblock %}">
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Embedded Linux Device Supervisor</p>
+          <h1>{{ page_title }}</h1>
+          <p class="lede">
+            Raspberry Pi telemetry, device inventory, alerting, persistence, and operator visibility.
+          </p>
+        </div>
+        <nav class="nav-links">
+          <a href="/">Dashboard</a>
+          <a href="/service">Service Health</a>
+          <a href="/api/summary">API Summary</a>
+        </nav>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <script src="/static/dashboard.js" defer></script>
+  </body>
+</html>
