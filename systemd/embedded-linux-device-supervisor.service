@@ -1,0 +1,19 @@
+[Unit]
+Description=Embedded Linux Device Supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nayab
+WorkingDirectory=/home/nayab/embedded-monthly-builds/embedded-monthly-builds/projects/embedded-linux-device-supervisor
+EnvironmentFile=-/home/nayab/embedded-monthly-builds/embedded-monthly-builds/projects/embedded-linux-device-supervisor/.env
+ExecStart=/home/nayab/embedded-monthly-builds/embedded-monthly-builds/projects/embedded-linux-device-supervisor/scripts/run_prod.sh
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
